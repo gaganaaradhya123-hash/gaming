@@ -1,0 +1,315 @@
+/* ==============================
+   GENERAL PAGE DESIGN
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #10172a, #252052, #102d45);
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+
+/* ==============================
+   GAME HEADER
+================================ */
+
+.game-header {
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #ffcf5a;
+}
+
+.game-header p {
+    color: #d4d9ed;
+    font-size: 16px;
+}
+
+
+/* ==============================
+   SCORE
+================================ */
+
+.score-section {
+    margin-bottom: 20px;
+}
+
+.score-section h2 {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#score {
+    color: #ffcf5a;
+}
+
+
+/* ==============================
+   GAME AREA
+================================ */
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background: linear-gradient(145deg, #d7f6ff, #a5d8e9);
+    border: 5px solid #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ==============================
+   GAME CHARACTER
+================================ */
+
+.character {
+    position: absolute;
+    left: 15%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 55px;
+    z-index: 2;
+    transition: left 0.05s linear, top 0.05s linear;
+    user-select: none;
+}
+
+
+/* ==============================
+   APPLE
+================================ */
+
+.apple {
+    position: absolute;
+    left: 75%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    font-size: 45px;
+    user-select: none;
+}
+
+
+/* ==============================
+   INSTRUCTIONS
+================================ */
+
+.instructions {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.instructions h2 {
+    color: #ffcf5a;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.instructions p {
+    margin: 12px 0;
+    color: #e5e9f5;
+    line-height: 1.5;
+}
+
+
+/* ==============================
+   BUTTONS
+================================ */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #8065ff;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #a18dff;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#stopButton {
+    background: #e05265;
+}
+
+
+/* ==============================
+   CAMERA SECTION
+================================ */
+
+.camera-section {
+    margin-top: 20px;
+}
+
+.camera-section h2 {
+    margin-bottom: 15px;
+    color: #ffcf5a;
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    overflow: hidden;
+    border: 3px solid white;
+    border-radius: 15px;
+    background: #080b18;
+}
+
+#webcam,
+#handCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#webcam {
+    transform: scaleX(-1);
+}
+
+#handCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+#status {
+    margin-top: 12px;
+    color: #c8d2ed;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .game-header h1 {
+        font-size: 25px;
+    }
+
+    .game-area {
+        height: 280px;
+    }
+
+    .instructions {
+        padding: 15px;
+    }
+
+    .instructions p {
+        font-size: 14px;
+    }
+
+    .character {
+        font-size: 45px;
+    }
+
+    .apple {
+        font-size: 38px;
+    }
+}
+/* ==================================
+   SIDE-BY-SIDE GAME AND CAMERA
+================================== */
+
+.game-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 20px;
+    align-items: start;
+}
+
+.game-header,
+.score-section,
+.instructions,
+.controls {
+    grid-column: 1 / -1;
+}
+
+.game-area {
+    grid-column: 1;
+    grid-row: 3;
+    margin-bottom: 0;
+}
+
+.camera-section {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0;
+}
+
+.camera-container {
+    width: 100%;
+}
+
+/* Stack the two areas on smaller screens */
+
+@media (max-width: 700px) {
+
+    .game-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .game-area,
+    .camera-section {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hand Control - Apple Eating Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1>🍎 Apple Eating Game</h1>
+            <p>Control the character using your hands!</p>
+        </header>
+
+
+        <!-- Score Section -->
+        <section class="score-section">
+            <h2>Score: <span id="score">0</span></h2>
+        </section>
+
+
+        <!-- Game Area -->
+        <main class="game-area" id="gameArea">
+
+            <div id="character" class="character">
+                🐻
+            </div>
+
+            <div id="apple" class="apple">
+                🍎
+            </div>
+
+        </main>
+
+
+        <!-- Game Instructions -->
+        <section class="instructions">
+
+            <h2>How to Play</h2>
+
+            <p>🖐️ Keep your left palm open towards the camera.</p>
+
+            <p>☝️ Move your right index finger over your left palm.</p>
+
+            <p>🐻 Your character follows your finger.</p>
+
+            <p>🤏 Make a snap-like gesture with your right hand near an apple to eat it.</p>
+
+        </section>
+
+
+        <!-- Game Controls -->
+        <section class="controls">
+
+            <button id="startButton">
+                Start Game
+            </button>
+
+            <button id="stopButton" disabled>
+                Stop Game
+            </button>
+
+        </section>
+
+
+        <!-- Webcam Section -->
+        <section class="camera-section">
+
+            <h2>Camera Detection</h2>
+
+            <div class="camera-container">
+
+                <video
+                    id="webcam"
+                    autoplay
+                    playsinline
+                    muted>
+                </video>
+
+                <canvas id="handCanvas"></canvas>
+
+            </div>
+
+            <p id="status">
+                Camera is not started.
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
